@@ -101,7 +101,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             {/* Editable identity placeholders */}
             <div className="glass-card rounded-3xl p-6">
               <h3 className="font-sans text-sm font-semibold text-[#1F2D27]">
-                Who runs this website (editable organization details)
+                Who runs this website
               </h3>
               <dl className="mt-3 space-y-2.5 text-xs leading-relaxed text-[#46574F] sm:text-sm">
                 <div>
@@ -112,15 +112,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   <dt className="inline font-semibold text-[#1F2D27]">Founder / Point of contact: </dt>
                   <dd className="inline">{SITE_CONFIG.founder.displayName}</dd>
                 </div>
-                <div>
-                  <dt className="inline font-semibold text-[#1F2D27]">Location: </dt>
-                  <dd className="inline italic">{SITE_CONFIG.organization.locationPlaceholder}</dd>
-                </div>
-                <div>
-                  <dt className="inline font-semibold text-[#1F2D27]">Team &amp; Advisors: </dt>
-                  <dd className="inline italic">{SITE_CONFIG.organization.governancePlaceholder}</dd>
-                </div>
-                <div>
+                <div className="pt-1">
                   <dt className="inline font-semibold text-[#1F2D27]">Founder’s note: </dt>
                   <dd className="inline italic">{SITE_CONFIG.founder.bioPlaceholder}</dd>
                 </div>
