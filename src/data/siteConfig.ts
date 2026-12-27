@@ -27,7 +27,7 @@ export const SITE_CONFIG = {
 
   // Direct founder peer-support contact (while licensed therapists are Coming Soon)
   founder: {
-    displayName: 'CalmaraHealth Founder (Kudakwashe)',
+    displayName: 'Albert Kudakwashe Mhondoro',
     email: 'aruekudakwashe@gmail.com',
     onlineFeeLabel: 'Completely free ($0)',
     inPersonFeeLabel: '$10 per meetup',
@@ -36,13 +36,13 @@ export const SITE_CONFIG = {
     responseTimePlaceholder:
       '[Admin: Add typical reply window, e.g., Usually replies within 24–48 hours]',
     bioPlaceholder:
-      '[Admin: Add a short, honest paragraph about your background, why you started CalmaraHealth, and what inspired you to build a stigma-free space for mental health learning and conversation.]',
+      "You are not alone. I mean that sincerely. I started CalmaraHealth because no one should have to wrestle with their own mind in silence. Whatever you're going through right now, you're allowed to reach out, and there is a calm, honest place here for you. Do not be a victim of your own mind in isolation. You don't have to figure it all out at once; we'll take it one step at a time, together. WeAreCalmara.",
   },
 
   // Editable organization details — do not fabricate staff, registration, or credentials
   organization: {
     legalStatusPlaceholder:
-      '[Admin: e.g., Youth-led community initiative / Registered non-profit — update once finalized]',
+      "To spread Mental Health awareness and support anyone battling the weight of their own mind as this community and website will help you break the stigma and reassure you that you are walking alongside people who care about you.",
     locationPlaceholder: '[Admin: City, Country]',
     generalEmail: 'aruekudakwashe@gmail.com',
     governancePlaceholder:
