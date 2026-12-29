@@ -79,6 +79,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <li><a href="#home" onClick={navClick({ page: 'home' })} className={linkClass}>Home</a></li>
               <li><a href="#learn" onClick={navClick({ page: 'learn' })} className={linkClass}>Learning Hub</a></li>
               <li><a href="#self-care" onClick={navClick({ page: 'self-care' })} className={linkClass}>Self-Care &amp; Unwind</a></li>
+              <li><a href="#safe-space" onClick={navClick({ page: 'safe-space' })} className={linkClass}>Safe Space (Anonymous Vents)</a></li>
               <li><a href="#talk-ai" onClick={navClick({ page: 'talk-ai' })} className={linkClass}>Talk to the AI</a></li>
               <li><a href="#find-support" onClick={navClick({ page: 'find-support' })} className={linkClass}>Find Support</a></li>
             </ul>

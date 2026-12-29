@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { LearnPage } from './pages/LearnPage';
 import { SelfCarePage } from './pages/SelfCarePage';
+import { SafeSpacePage } from './pages/SafeSpacePage';
 import { ChatbotPage } from './pages/ChatbotPage';
 import { FindSupportPage } from './pages/FindSupportPage';
 import { UrgentHelpPage } from './pages/UrgentHelpPage';
@@ -17,6 +18,7 @@ const VALID_PAGES: PageId[] = [
   'home',
   'learn',
   'self-care',
+  'safe-space',
   'talk-ai',
   'find-support',
   'urgent-help',
@@ -55,6 +57,7 @@ const PAGE_TITLES: Record<PageId, string> = {
   home: 'CalmaraHealth — You don’t have to go through it alone',
   learn: 'Learning Hub — CalmaraHealth',
   'self-care': 'Self-Care & Unwind — CalmaraHealth',
+  'safe-space': 'Safe Space — Anonymous Vent Box — CalmaraHealth',
   'talk-ai': 'Talk to the AI Guide — CalmaraHealth',
   'find-support': 'Find Support & Specialists — CalmaraHealth',
   'urgent-help': 'Urgent Help & Crisis Directories — CalmaraHealth',
@@ -245,6 +248,7 @@ export function App() {
           {route.page === 'self-care' && (
             <SelfCarePage reducedMotion={reducedMotion} onNavigate={navigate} />
           )}
+          {route.page === 'safe-space' && <SafeSpacePage onNavigate={navigate} />}
           {route.page === 'talk-ai' && (
             <ChatbotPage onNavigate={navigate} reducedMotion={reducedMotion} />
           )}

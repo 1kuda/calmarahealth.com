@@ -17,6 +17,7 @@ const NAV_ITEMS: { id: PageId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'learn', label: 'Learn' },
   { id: 'self-care', label: 'Self-Care' },
+  { id: 'safe-space', label: 'Safe Space' },
   { id: 'talk-ai', label: 'Talk to the AI' },
   { id: 'find-support', label: 'Find Support' },
   { id: 'about', label: 'About' },

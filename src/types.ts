@@ -2,6 +2,7 @@ export type PageId =
   | 'home'
   | 'learn'
   | 'self-care'
+  | 'safe-space'
   | 'talk-ai'
   | 'find-support'
   | 'urgent-help'

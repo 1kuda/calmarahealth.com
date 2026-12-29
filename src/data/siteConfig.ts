@@ -61,6 +61,9 @@ export const SITE_CONFIG = {
   integrations: {
     aiBackendEndpoint: '',
     specialistFormEndpoint: '',
+    // Safe Space vent box (api/safe-space.js). Same-origin Vercel function;
+    // uses the project's existing Postgres database. Leave as-is unless moved.
+    safeSpaceEndpoint: '/api/safe-space',
     therapistsStatus: 'Coming Soon' as const,
   },
 
