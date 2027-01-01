@@ -47,7 +47,7 @@ import { CommunityBanner } from '../components/CommunityBanner';
  *     they are not alone). Expired vents (and their replies) disappear.
  *
  * Until the API/database is reachable (local preview), the page degrades
- * honestly to “demo mode”: examples + this device's posts/replies, and it
+ * honestly to “demo mode”: this device's own posts/replies only, and it
  * says so under the wall.
  * ============================================================================
  */
@@ -199,85 +199,11 @@ function normalizePost(raw: Partial<VentPost>): VentPost | null {
 }
 
 /**
- * Starter examples so the wall (and its conversations) never look empty on
- * day one. Clearly tagged "Example". Before launch, set to [] or replace.
+ * Starter posts are disabled. The wall shows only real vents stored in
+ * Postgres (plus, in local demo mode, posts from this device). No fabricated
+ * content ships with the site.
  */
-const SEED_POSTS: VentPost[] = [
-  {
-    id: 'seed-1',
-    example: true,
-    mood: 'overwhelmed',
-    expiresAt: null,
-    text: "Everyone keeps saying I'm so strong and I have it all together. I'm so tired of being the strong one. I just want one day where I don't have to hold it together for everybody.",
-    likes: 24,
-    createdAt: Date.now() - 1000 * 60 * 60 * 2,
-    replies: [
-      {
-        id: 'seed-1-r1',
-        ventId: 'seed-1',
-        authorName: 'Tendai',
-        isOp: false,
-        text: 'I hear you. Being “the strong one” is such a lonely job. You’re allowed to not be okay here.',
-        createdAt: Date.now() - 1000 * 60 * 60 * 1.5,
-      },
-      {
-        id: 'seed-1-r2',
-        ventId: 'seed-1',
-        authorName: null,
-        isOp: true,
-        text: 'Thank you for saying that. I’ve been holding this in for months.',
-        createdAt: Date.now() - 1000 * 60 * 60 * 1.2,
-      },
-      {
-        id: 'seed-1-r3',
-        ventId: 'seed-1',
-        authorName: 'Rudo',
-        isOp: false,
-        text: 'Same here, honestly. Reading this made me feel a little less alone too.',
-        createdAt: Date.now() - 1000 * 60 * 45,
-      },
-    ],
-  },
-  {
-    id: 'seed-2',
-    example: true,
-    mood: 'anxious',
-    expiresAt: Date.now() + 1000 * 60 * 60 * 24 * 6,
-    text: "I keep replaying one small embarrassing thing I said months ago, over and over, at 2am. My brain won't let it go. Just needed to say that somewhere nobody knows me.",
-    likes: 18,
-    createdAt: Date.now() - 1000 * 60 * 60 * 5,
-    replies: [],
-  },
-  {
-    id: 'seed-3',
-    example: true,
-    mood: 'lonely',
-    expiresAt: Date.now() + 1000 * 60 * 60 * 5,
-    text: 'I have people around me all day and still feel completely alone. Is that normal? Sometimes I wonder if anyone would notice if I just went quiet.',
-    likes: 31,
-    createdAt: Date.now() - 1000 * 60 * 60 * 9,
-    replies: [
-      {
-        id: 'seed-3-r1',
-        ventId: 'seed-3',
-        authorName: 'Kuda',
-        isOp: false,
-        text: 'We would notice. And yes — it can happen even surrounded by people. I’m glad you said it out loud here.',
-        createdAt: Date.now() - 1000 * 60 * 60 * 8,
-      },
-    ],
-  },
-  {
-    id: 'seed-4',
-    example: true,
-    mood: 'hopeful',
-    expiresAt: null,
-    text: "Small win today: I got out of bed, showered, and ate a proper meal even though my brain said not to. Posting here because I can't say it out loud at home. We move, slowly.",
-    likes: 42,
-    createdAt: Date.now() - 1000 * 60 * 60 * 26,
-    replies: [],
-  },
-];
+const SEED_POSTS: VentPost[] = [];
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -319,7 +245,7 @@ export function SafeSpacePage({ onNavigate }: SafeSpacePageProps) {
     readJson(REPLIES_KEY, {})
   );
 
-  const [openThreadId, setOpenThreadId] = useState<string | null>('seed-1');
+  const [openThreadId, setOpenThreadId] = useState<string | null>(null);
   const [replyName, setReplyName] = useState<string>(() => readJson(REPLY_NAME_KEY, ''));
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [replyErrors, setReplyErrors] = useState<Record<string, string>>({});
@@ -371,7 +297,7 @@ export function SafeSpacePage({ onNavigate }: SafeSpacePageProps) {
               .filter((p): p is VentPost => p !== null)
           : [];
         setStorageMode('live');
-        setPosts(mergeLocal(serverPosts.length ? [...serverPosts, ...SEED_POSTS] : SEED_POSTS));
+        setPosts(mergeLocal(serverPosts));
       })
       .catch(() => {
         window.clearTimeout(timeout);
@@ -981,7 +907,7 @@ export function SafeSpacePage({ onNavigate }: SafeSpacePageProps) {
                                   onChange={(e) => setReplyName(e.target.value.slice(0, 30))}
                                   maxLength={30}
                                   autoComplete="nickname"
-                                  placeholder="Your first name or nickname — e.g. Tendai"
+                                  placeholder="Your first name or nickname"
                                   className="mt-1.5 w-full rounded-full border border-[#DDD7CA] bg-white px-4 py-2.5 text-sm text-[#1F2D27] placeholder:text-[#7D8E86] focus:border-[#3B6E57] sm:max-w-xs"
                                 />
                               </div>
@@ -1041,7 +967,7 @@ export function SafeSpacePage({ onNavigate }: SafeSpacePageProps) {
             <p className="mt-4 text-center text-[11px] leading-relaxed text-[#63756C]" aria-live="polite">
               {storageMode === 'live'
                 ? 'Live wall — vents are anonymous, replies carry a first name, and vents end on the schedule their poster chose (Forever posts stay up so nobody feels alone).'
-                : 'Showing examples plus anything you send or reply from this device. Once the shared database is connected (see SAFE_SPACE_SETUP.md), every visitor shares the same wall and threads.'}
+                : 'Demo mode — anything you send or reply stays on this device only. Once the shared database is connected (see SAFE_SPACE_SETUP.md), every visitor shares the same wall and threads.'}
             </p>
           </section>
         </div>
